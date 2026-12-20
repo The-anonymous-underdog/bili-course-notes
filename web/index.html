@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B站课程笔记 · 控制台</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">笔</div>
+    <div>
+      <h1>B站课程笔记</h1>
+      <p class="sub">本地控制台 · 观察前台窗口 / 生成知识总结</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="engine" id="enginePill"><i></i><span id="engineText">检测中…</span></span>
+    <label class="switch" title="定时观察开关">
+      <input type="checkbox" id="enabledToggle">
+      <span class="slider-toggle"></span>
+    </label>
+    <button class="btn primary" id="scanBtn">立即扫描</button>
+  </div>
+</header>
+
+<main>
+  <section class="panel controls">
+    <div class="control">
+      <div class="control-head">
+        <label for="intervalRange">轮询间隔</label>
+        <output id="intervalOut">8 秒</output>
+      </div>
+      <input type="range" id="intervalRange" min="2" max="60" step="1" value="8">
+      <div class="presets">
+        <button class="chip" data-seconds="5">5s</button>
+        <button class="chip" data-seconds="8">8s</button>
+        <button class="chip" data-seconds="15">15s</button>
+        <button class="chip" data-seconds="30">30s</button>
+      </div>
+    </div>
+    <div class="control">
+      <div class="control-head">
+        <label for="stableInput">稳定次数</label>
+        <span class="hint">连续 N 次看到同一标题才处理</span>
+      </div>
+      <input type="number" id="stableInput" min="1" max="10" step="1" value="2">
+    </div>
+    <div class="control grow">
+      <div class="control-head">
+        <span>手动总结</span>
+        <span class="hint">粘贴 B 站视频标题或 BV 号</span>
+      </div>
+      <div class="manual-row">
+        <input type="text" id="manualTitle" placeholder="例如：Python数据分析入门教程">
+        <button class="btn" id="manualBtn">生成</button>
+      </div>
+    </div>
+    <div class="control grow">
+      <div class="control-head">
+        <span>当前状态</span>
+      </div>
+      <p class="status-line" id="configLine">读取中…</p>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel live">
+      <div class="panel-head">
+        <h2>实时观察</h2>
+        <span class="muted" id="liveAt">—</span>
+      </div>
+      <div class="foreground" id="foreground">
+        <div class="fg-row">
+          <span class="proc" id="fgProc">—</span>
+          <span class="verdict" id="fgVerdict">等待窗口</span>
+        </div>
+        <p class="fg-title" id="fgTitle">—</p>
+        <p class="fg-note" id="fgNote"></p>
+      </div>
+      <div class="panel-head small">
+        <h3>运行日志</h3>
+        <span class="muted">最近 40 行</span>
+      </div>
+      <ol class="log" id="logList"></ol>
+    </section>
+
+    <section class="panel summary">
+      <div class="panel-head">
+        <h2>知识总结</h2>
+        <span class="muted" id="summaryCount">—</span>
+      </div>
+      <div id="videoList" class="video-list"><p class="empty">还没有总结。打开一个 B 站课程视频，或点「立即扫描」。</p></div>
+      <div class="panel-head small">
+        <h3>知识地图 · 学习手册</h3>
+      </div>
+      <div id="manualList" class="doc-list"><p class="empty">暂无学科手册。</p></div>
+      <div class="panel-head small">
+        <h3>总览与索引</h3>
+      </div>
+      <div id="overviewList" class="doc-list"><p class="empty">暂无总览文档。</p></div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

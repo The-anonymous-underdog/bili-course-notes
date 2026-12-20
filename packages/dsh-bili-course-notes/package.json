@@ -1,0 +1,30 @@
+{
+  "name": "dsh-bili-course-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/entry.js",
+  "description": "B站课程实时总结与知识笔记：定时观察浏览器前台窗口检测 B 站课程视频，组合 dsh-video-coursemap 做学科分类与知识地图、dsh-memory-evolve 沉淀长期记忆，抓取视频内容/弹幕/评论生成知识总结 Word 并投递到对话",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "bilibili",
+    "course",
+    "knowledge-map",
+    "notes",
+    "docx"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "lib/entry.js",
+    "src",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md"
+  ]
+}

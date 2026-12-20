@@ -1,0 +1,6 @@
+# dsh-bili-course-notes bundle patch：把应用作为一行插件插入 profile 的插件清单。
+# 用 plugin_manager / dsh plugin add 安装后由 bundle 机制自动应用；
+# 不要在 profile 的 patch 里重复 insert 同一 id（重复 id 会让加载器报错）。
+- insert:
+    - id: dsh-bili-course-notes
+      name: 'dsh-bili-course-notes'
